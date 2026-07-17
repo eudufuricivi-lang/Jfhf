@@ -1,0 +1,27 @@
+-- Murder Mystery 2 - Infinite Coins (Delta Executor)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local player = Players.LocalPlayer
+
+local function GiveInfiniteCoins()
+    local coinRemote = ReplicatedStorage:FindFirstChild("CoinsEvent") 
+        or ReplicatedStorage.Remotes:FindFirstChild("AddCoins")
+        or ReplicatedStorage:FindFirstChild("GiveCurrency")
+    
+    if coinRemote then
+        while true do
+            coinRemote:FireServer(999999, "coins")
+            task.wait(0.5)
+        end
+    else
+        -- Local bypass
+        local leaderstats = player:FindFirstChild("leaderstats")
+        if leaderstats and leaderstats:FindFirstChild("Coins") then
+            leaderstats.Coins.Value = 999999999
+        end
+    end
+end
+
+GiveInfiniteCoins()
+
+print("Бесконечные монеты в MM2 активированы")
